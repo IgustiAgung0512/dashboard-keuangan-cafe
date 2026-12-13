@@ -61,7 +61,9 @@ body { background: var(--page); }
     .fitur { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-.menu-foto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; }
+.menu-foto-blok { margin: 30px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.menu-foto-cap { margin: 0 0 12px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.menu-foto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
 @media (min-width: 700px) { .menu-foto { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .menu-foto img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; }
 .mapa { margin: 20px 0 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); }
@@ -131,7 +133,9 @@ html { overflow-x: hidden; }
 }
 
 
-.menu-foto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; }
+.menu-foto-blok { margin: 30px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.menu-foto-cap { margin: 0 0 12px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.menu-foto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
 @media (min-width: 700px) { .menu-foto { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .menu-foto img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; }
 .mapa { margin: 20px 0 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); }
