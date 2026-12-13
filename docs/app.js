@@ -309,6 +309,11 @@
             '<div class="chips">' + kats.map(function (k) {
                 return '<button type="button" class="chip' + (k === menuFilter ? ' chip--on' : '') + '" data-act="menu-filter" data-v="' + esc(k) + '">' + esc(k) + '</button>';
             }).join('') + '</div>' +
+            '<div class="menu-foto">' +
+            '<img src="' + (ASET.menu1 || '') + '" alt="Minuman matcha Gustoo Coffee" loading="lazy">' +
+            '<img src="' + (ASET.menu2 || '') + '" alt="Minuman strawberry Gustoo Coffee" loading="lazy">' +
+            '<img src="' + (ASET.menu3 || '') + '" alt="Makanan di Gustoo Coffee" loading="lazy">' +
+            '</div>' +
             '<div class="menu-list">' + tampil.map(function (m, i) {
                 return '<div class="menu-item"><div class="menu-main"><span class="menu-name">' + esc(m.nama) + '</span><span class="menu-cat">' + esc(m.kat) + (i < 3 && menuFilter === 'Semua' ? ' \u00b7 favorit' : '') + '</span></div><span class="menu-price">' + rp(m.harga) + '</span></div>';
             }).join('') + '</div>' +
@@ -331,6 +336,7 @@
 
         var lokasi = '<section class="section" id="lokasi"><p class="eyebrow">Lokasi</p><h2 class="h2">Temukan Kami di Kuta, Bali.</h2>' +
             '<p class="body">Kopi nikmat, makanan lezat, dan suasana yang menyenangkan menanti Anda di jantung Kuta, Bali.</p>' +
+            '<div class="mapa"><iframe src="https://maps.google.com/maps?q=' + encodeURIComponent('Gustoo Coffee Kuta Bali') + '&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta lokasi Gustoo Coffee di Kuta, Bali"></iframe></div>' +
             '<div class="lokasi-grid"><div class="card"><span class="card-label">Lokasi</span><span class="card-value card-value--big">' + esc(cfg.alamat) + '</span>' +
             '<a class="btn btn-small" href="' + esc(maps) + '" target="_blank" rel="noopener">Petunjuk arah</a></div>' +
             '<div class="card"><span class="card-label">Jam buka</span><span class="card-value card-value--big">' + esc(cfg.jam) + '</span>' +
