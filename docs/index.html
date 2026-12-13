@@ -3,10 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kafe Senja - web cafe &amp; catatan keuangan</title>
-<meta name="description" content="Halaman cafe plus pencatatan keuangan harian: penjualan, pengeluaran, HPP, laba, dan kas dihitung otomatis. Data tersimpan di browser.">
-<meta name="theme-color" content="#fbf9f6">
+<title>Gustoo Coffee - coffee shop Kuta, Bali</title>
+<meta name="description" content="Gustoo Coffee, Kuta, Bali. Good Coffee, Good Vibes, Good Day. Kopi, makanan, dan suasana nyaman, buka 24 jam.">
+<meta name="theme-color" content="#FFFDF8">
 <link rel="stylesheet" href="style.css">
+<style>
+:root {
+    --page: #FFFDF8;
+    --card: #ffffff;
+    --ink: #3A201A;
+    --ink-2: #6F392C;
+    --ink-3: #8d7166;
+    --line: #ecdfd0;
+    --teal: #C07C1E;
+    --teal-ink: #854836;
+    --teal-soft: rgba(255, 178, 44, 0.14);
+    --warn: #a4562f;
+    --radius: 18px;
+    --display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+body { background: var(--page); }
+.eyebrow { color: #A9691C; }
+.btn-primary { background: #854836; border-color: #854836; }
+.btn-primary:hover { background: #6F392C; border-color: #6F392C; }
+.nav a[aria-current="page"]::after { background: #FFB22C; }
+
+.hero2-tag--lead { font-family: var(--display); font-size: clamp(17px, 3.6vw, 22px); line-height: 1.35; color: #FFD79A; margin-top: 12px; }
+.hero2 .btn-light { background: #FFB22C; border-color: #FFB22C; color: #3A201A; }
+.hero2 .btn-light:hover { background: #ffc356; border-color: #ffc356; }
+
+.fitur-section { border-top: 0; }
+.fitur { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.fitur-card { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.fitur-num { display: inline-block; font-family: var(--display); font-size: 13px; letter-spacing: 0.08em; color: #C07C1E; }
+.fitur-title { margin: 8px 0 6px; font-family: var(--display); font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.fitur-text { margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-2); }
+
+.about-quote { margin: 16px 0 0; font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.4; color: #854836; }
+
+.lokasi-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
+.lokasi-grid .card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.lokasi-grid .card-label { display: block; }
+.card-value--big { display: block; font-family: var(--display); font-size: 22px; line-height: 1.2; color: var(--ink); margin: 2px 0 12px; }
+
+.ig-strip { margin: 44px 0 0; padding: 30px 22px; border-radius: 20px; background: #3A201A; color: #FFF7EA; text-align: center; }
+.ig-handle { margin: 0; font-family: var(--display); font-size: clamp(24px, 6vw, 34px); line-height: 1.2; color: #FFB22C; }
+.ig-tag { margin: 8px 0 0; font-size: 15px; line-height: 24px; color: #FFF7EA; }
+.ig-meta { margin: 10px 0 16px; font-size: 13px; line-height: 21px; color: rgba(255, 247, 234, 0.72); }
+.ig-strip .btn { background: #FFB22C; border-color: #FFB22C; color: #3A201A; }
+
+@media (min-width: 600px) {
+    .fitur { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .lokasi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+    .fitur { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+</style>
 <style>
 /* ---------- company profile: hero video + foto ---------- */
 html { overflow-x: hidden; }
@@ -74,7 +128,7 @@ html { overflow-x: hidden; }
 <body>
 <header class="topbar">
     <div class="wrap bar">
-        <a class="brand" id="brand" href="#/">Kafe Senja</a>
+        <a class="brand" id="brand" href="#/">Gustoo Coffee</a>
         <nav class="nav" id="nav" aria-label="Halaman"></nav>
     </div>
 </header>
@@ -83,11 +137,12 @@ html { overflow-x: hidden; }
 </main>
 <footer class="foot">
     <div class="wrap">
-        <p class="foot-name" id="foot-name">Kafe Senja</p>
-        <p class="foot-line" id="foot-line">Jl. Pantai Batu Bolong No. 12, Canggu, Badung</p>
+        <p class="foot-name" id="foot-name">Gustoo Coffee</p>
+        <p class="foot-line" id="foot-line">Kuta, Bali · Buka 24 jam</p>
         <p class="foot-line">Catatan keuangan disimpan di browser perangkat ini, tidak dikirim ke server.</p>
     </div>
 </footer>
+<script src="assets/fonts.js"></script>
 <script src="assets/foto1.js"></script>
 <script src="assets/foto2a.js"></script>
 <script src="assets/foto2b.js"></script>
