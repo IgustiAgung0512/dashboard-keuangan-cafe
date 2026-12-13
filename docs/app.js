@@ -276,7 +276,7 @@
         var filtered = menuFilter === 'Semua' ? cfg.menu : cfg.menu.filter(function (m) { return m.kat === menuFilter; });
         var tampil = (menuShowAll || menuFilter !== 'Semua') ? filtered : filtered.slice(0, 6);
         var wa = 'https://wa.me/' + String(cfg.telp || '').replace(/[^\d]/g, '').replace(/^0/, '62');
-        var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.alamat || '');
+        var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Gustoo Coffee ' + (cfg.alamat || ''));
         var ig = 'https://instagram.com/' + String(cfg.ig || '').replace(/^@/, '');
 
         var hero = '<section class="hero2">' +
@@ -284,27 +284,28 @@
             '<source src="' + (ASET.video || '') + '" type="video/mp4"></video>' +
             '<div class="hero2-veil"></div>' +
             '<div class="hero2-inner">' +
-            '<p class="hero2-eyebrow">Coffee &amp; kitchen</p>' +
+            '<p class="hero2-eyebrow">Kuta, Bali \u00b7 ' + esc(cfg.jam) + '</p>' +
             '<h1 class="hero2-title">' + esc(cfg.nama) + '</h1>' +
-            '<p class="hero2-tag">' + esc(cfg.tagline) + '</p>' +
+            '<p class="hero2-tag hero2-tag--lead">' + esc(cfg.tagline) + '</p>' +
+            '<p class="hero2-tag">Tempat menikmati kopi nikmat, makanan lezat, dan suasana yang nyaman di Kuta, Bali.</p>' +
             '<div class="hero2-actions"><button type="button" class="btn btn-light" data-act="scroll-menu">Lihat menu</button>' +
             (masuk ? '<a class="btn btn-ghost" href="#/catat">Catat penjualan</a>' : '<a class="btn btn-ghost" href="#/masuk">Masuk pemilik</a>') + '</div>' +
             '</div>' +
-            '<dl class="hero2-facts"><div><dt>Buka</dt><dd>' + esc(jamShort()) + '</dd></div>' +
-            '<div><dt>Alamat</dt><dd>' + esc(cfg.alamat) + '</dd></div>' +
+            '<dl class="hero2-facts"><div><dt>Buka</dt><dd>' + esc(cfg.jam) + '</dd></div>' +
+            '<div><dt>Lokasi</dt><dd>' + esc(cfg.alamat) + '</dd></div>' +
             '<div><dt>Kontak</dt><dd>' + esc(cfg.telp) + '</dd></div></dl>' +
             '</section>';
 
-        var tentang = '<section class="section" id="tentang"><div class="split2">' +
-            '<figure class="split2-media"><img src="' + (ASET.tentang || '') + '" width="1000" height="1200" alt="Secangkir kopi dan roti di meja kayu" loading="lazy" decoding="async"></figure>' +
-            '<div class="split2-body"><p class="eyebrow">Tentang</p><h2 class="h2">Tempat mampir yang gampang dipakai</h2>' +
-            '<p class="body">' + esc(cfg.tentang) + '</p>' +
-            '<div class="facts"><div class="fact"><span class="fact-label">Menu</span><span class="fact-value">' + cfg.menu.length + ' pilihan</span></div>' +
-            '<div class="fact"><span class="fact-label">Kategori</span><span class="fact-value">' + Math.max(0, kats.length - 1) + ' kelompok</span></div>' +
-            '<div class="fact"><span class="fact-label">Buka</span><span class="fact-value">' + esc(jamShort()) + '</span></div></div>' +
-            '</div></div></section>';
+        var fitur = '<section class="section fitur-section"><div class="fitur">' +
+            [['Kopi Berkualitas', 'Biji kopi pilihan yang diracik dengan penuh keahlian untuk cita rasa terbaik di setiap cangkir.'],
+             ['Makanan Lezat', 'Pilihan makanan dan camilan yang pas menemani waktu ngopi, dari sarapan sampai tengah malam.'],
+             ['Tempat Nyaman', 'Ruang hangat untuk bersantai, bekerja, bertemu, atau sekadar menikmati waktu.'],
+             ['WiFi Gratis', 'Tetap terhubung dengan WiFi gratis sambil menikmati kopi dan suasana.']].map(function (f, i) {
+                return '<article class="fitur-card"><span class="fitur-num">0' + (i + 1) + '</span><h3 class="fitur-title">' + f[0] + '</h3><p class="fitur-text">' + f[1] + '</p></article>';
+            }).join('') + '</div></section>';
 
-        var menuHtml = '<section class="section" id="menu"><p class="eyebrow">Menu</p><h2 class="h2">Menu unggulan</h2>' +
+        var menuHtml = '<section class="section" id="menu"><p class="eyebrow">Menu</p><h2 class="h2">Sesuatu yang Lezat untuk Setiap Suasana.</h2>' +
+            '<p class="body">Mulai dari kopi yang diracik dengan penuh keahlian sampai makanan lezat dan minuman non-kopi yang menyegarkan, selalu ada pilihan untukmu di ' + esc(cfg.nama) + '.</p>' +
             '<div class="chips">' + kats.map(function (k) {
                 return '<button type="button" class="chip' + (k === menuFilter ? ' chip--on' : '') + '" data-act="menu-filter" data-v="' + esc(k) + '">' + esc(k) + '</button>';
             }).join('') + '</div>' +
@@ -312,28 +313,33 @@
                 return '<div class="menu-item"><div class="menu-main"><span class="menu-name">' + esc(m.nama) + '</span><span class="menu-cat">' + esc(m.kat) + (i < 3 && menuFilter === 'Semua' ? ' \u00b7 favorit' : '') + '</span></div><span class="menu-price">' + rp(m.harga) + '</span></div>';
             }).join('') + '</div>' +
             (filtered.length > tampil.length ? '<div class="more"><button type="button" class="link-btn" data-act="menu-all">Tampilkan semua ' + filtered.length + ' menu</button></div>' : '') +
-            '<p class="note">Harga bisa berubah. Tanya langsung ke kasir untuk ketersediaan hari ini.</p></section>';
+            '<p class="note">Daftar menu di halaman ini masih contoh. Menu dan harga asli menyusul dari cafe.</p></section>';
 
-        var band = '<section class="band"><img src="' + (ASET.band || '') + '" width="1600" height="700" alt="Meja dengan teko dan bunga di ruang cafe" loading="lazy" decoding="async">' +
-            '<p class="band-cap">Ngobrol lama, kerja sebentar, atau cuma mampir untuk satu cangkir.</p></section>';
+        var band = '<section class="band"><img src="' + (ASET.band || '') + '" width="1400" height="600" alt="Suasana ruang Gustoo Coffee" loading="lazy" decoding="async">' +
+            '<p class="band-cap">Kopi nikmat, makanan lezat, dibuat untuk dinikmati sesuai selera Anda.</p></section>';
 
-        var galeri = '<section class="section"><p class="eyebrow">Galeri</p><h2 class="h2">Suasana di ' + esc(cfg.nama) + '</h2>' +
-            '<div class="gallery">' +
-            [['galeri-ruang.jpg', 'Ruang utama', 'Meja panjang di ruang utama', 'ruang'],
-             ['galeri-kopi.jpg', 'Kopi seduh', 'Barista menyeduh kopi', 'kopi'],
-             ['galeri-latte.jpg', 'Latte', 'Latte di meja kayu', 'latte'],
-             ['galeri-dessert.jpg', 'Roti &amp; dessert', 'Kue dan buah di meja', 'dessert']].map(function (g) {
-                return '<figure class="shot"><div class="shot-frame"><img src="' + (ASET[g[3]] || '') + '" width="900" height="900" alt="' + g[2] + '" loading="lazy" decoding="async"></div><figcaption class="shot-cap">' + g[1] + '</figcaption></figure>';
-            }).join('') + '</div>' +
-            '<p class="note">Foto dan video di halaman ini masih contoh (dummy) dari stok gratis, belum foto asli cafe. Gampang diganti: lihat README.</p></section>';
+        var tentang = '<section class="section" id="tentang"><div class="split2">' +
+            '<figure class="split2-media"><img src="' + (ASET.tentang || '') + '" width="800" height="960" alt="Secangkir kopi di meja kayu" loading="lazy" decoding="async"></figure>' +
+            '<div class="split2-body"><p class="eyebrow">Tentang ' + esc(cfg.nama) + '</p>' +
+            '<h2 class="h2">Berakar pada Tradisi, Tergerak oleh Eksplorasi.</h2>' +
+            '<p class="body">' + esc(cfg.tentang) + '</p>' +
+            '<p class="about-quote">A Legacy of Coffee, Crafted for Today.</p>' +
+            '<div class="facts"><div class="fact"><span class="fact-label">Berdiri</span><span class="fact-value">Kuta, Bali</span></div>' +
+            '<div class="fact"><span class="fact-label">Buka</span><span class="fact-value">' + esc(cfg.jam) + '</span></div>' +
+            '<div class="fact"><span class="fact-label">Instagram</span><span class="fact-value">' + esc(cfg.ig) + '</span></div></div>' +
+            '</div></div></section>';
 
-        var info = '<section class="section"><p class="eyebrow">Datang</p><h2 class="h2">Jam buka &amp; lokasi</h2><div class="two">' +
-            '<div class="card"><p class="card-row"><span class="card-label">Jam buka</span><span class="card-value">' + esc(cfg.jam) + '</span></p>' +
-            '<p class="card-row"><span class="card-label">Alamat</span><span class="card-value">' + esc(cfg.alamat) + '</span></p>' +
-            '<a class="btn btn-small" href="' + esc(maps) + '" target="_blank" rel="noopener">Buka di Google Maps</a></div>' +
-            '<div class="card"><p class="card-row"><span class="card-label">Kontak</span><span class="card-value">Telepon atau WhatsApp: ' + esc(cfg.telp) + '</span></p>' +
-            '<p class="card-row"><span class="card-label">Instagram</span><span class="card-value">' + esc(cfg.ig) + '</span></p>' +
-            '<div class="card-actions"><a class="btn btn-small" href="' + esc(wa) + '" target="_blank" rel="noopener">Chat WhatsApp</a><a class="btn btn-small" href="' + esc(ig) + '" target="_blank" rel="noopener">Buka Instagram</a></div></div></div></section>';
+        var lokasi = '<section class="section" id="lokasi"><p class="eyebrow">Lokasi</p><h2 class="h2">Temukan Kami di Kuta, Bali.</h2>' +
+            '<p class="body">Kopi nikmat, makanan lezat, dan suasana yang menyenangkan menanti Anda di jantung Kuta, Bali.</p>' +
+            '<div class="lokasi-grid"><div class="card"><span class="card-label">Lokasi</span><span class="card-value card-value--big">' + esc(cfg.alamat) + '</span>' +
+            '<a class="btn btn-small" href="' + esc(maps) + '" target="_blank" rel="noopener">Petunjuk arah</a></div>' +
+            '<div class="card"><span class="card-label">Jam buka</span><span class="card-value card-value--big">' + esc(cfg.jam) + '</span>' +
+            '<a class="btn btn-small" href="' + esc(wa) + '" target="_blank" rel="noopener">Chat WhatsApp</a></div></div></section>';
+
+        var igStrip = '<section class="ig-strip"><p class="ig-handle">' + esc(cfg.ig) + '</p>' +
+            '<p class="ig-tag">Good Coffee, Good Vibes, Good Day.</p>' +
+            '<p class="ig-meta">' + esc(cfg.alamat) + ' \u00b7 ' + esc(cfg.jam) + ' \u00b7 ' + esc(cfg.telp) + '</p>' +
+            '<a class="btn btn-small" href="' + esc(ig) + '" target="_blank" rel="noopener">Buka Instagram</a></section>';
 
         var owner = masuk
             ? '<section class="owner"><div><p class="eyebrow">Area pemilik</p><h2 class="h2 h2--tight">Catatan keuangan cafe</h2>' +
@@ -344,7 +350,7 @@
                 '<p class="body">Pencatatan penjualan harian, pengeluaran, dan laporan keuangan ada di balik PIN pemilik. Tamu cukup melihat profil dan menu di halaman ini.</p></div>' +
                 '<div class="owner-actions"><a class="btn btn-primary" href="#/masuk">Masuk pemilik</a></div></section>';
 
-        return hero + tentang + menuHtml + band + galeri + info + owner;
+        return hero + fitur + menuHtml + band + tentang + lokasi + igStrip + owner;
     }
 
     /* ---------------- login pemilik ---------------- */
