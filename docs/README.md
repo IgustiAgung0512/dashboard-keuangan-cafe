@@ -9,6 +9,12 @@ Versi statis dari web cafe: HTML, CSS, dan JavaScript biasa tanpa build step, ta
 - `app.js` - logika aplikasi: form, hitungan HPP/laba/kas, grafik, ekspor CSV.
 - `data.js` - data bawaan: identitas cafe contoh, 21 menu, dan data contoh satu bulan.
 
+## Publik dan area pemilik
+
+- Beranda (company profile) terbuka untuk siapa saja.
+- Catat, Laporan, dan Pengaturan ada di balik PIN pemilik. PIN awal `1234`, ganti di halaman Pengaturan. Sesi login disimpan 12 jam, ada tombol Keluar.
+- Ini **penghalang tampilan, bukan pengaman data**. Situs statis: PIN dan logika cek ada di `app.js` di browser, orang yang paham teknis bisa membukanya, dan data catatan memang tersimpan di localStorage perangkat itu. Untuk keamanan sungguhan perlu backend atau layanan login.
+
 ## Cara pakai
 
 Buka `index.html`. Data yang diinput tersimpan di localStorage browser perangkat itu, tidak dikirim ke server mana pun. Halaman Pengaturan punya tombol unduh cadangan (JSON) dan pulihkan dari file.
