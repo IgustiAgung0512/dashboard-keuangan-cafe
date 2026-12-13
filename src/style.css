@@ -1,0 +1,145 @@
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--ds-page); }
+
+/* Kartu angka kunci */
+.dash-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 28px 0 4px;
+}
+.dash-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 16px 18px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 16px;
+    background: var(--ds-page);
+}
+.dash-kpi--utama {
+    background: color-mix(in srgb, var(--ds-teal) 9%, var(--ds-page));
+    border-color: color-mix(in srgb, var(--ds-teal) 32%, var(--ds-hairline));
+}
+.dash-kpi-label { font-size: 12px; line-height: 18px; color: var(--ds-ink-2); }
+.dash-kpi-value {
+    font-size: clamp(16px, 5.4vw, 22px);
+    white-space: nowrap;
+    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ds-ink);
+    overflow-wrap: anywhere;
+}
+.dash-kpi-note { font-size: 12px; line-height: 18px; color: var(--ds-ink-2); }
+
+/* Grafik omzet harian */
+.dash-chart { margin: 0; padding: 0; }
+.dash-chart-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px; }
+.dash-chart-title { font-size: 14px; line-height: 22px; font-weight: 600; color: var(--ds-ink); }
+.dash-chart-sub { font-size: 12px; line-height: 18px; color: var(--ds-ink-2); }
+.dash-chart-plot { display: flex; gap: 8px; }
+.dash-chart-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 52px;
+    height: 168px;
+    margin-top: -6px;
+    font-size: 11px;
+    line-height: 12px;
+    color: var(--ds-ink-2);
+    text-align: right;
+}
+.dash-chart-axis span { display: block; }
+.dash-chart-canvas { position: relative; flex: 1; height: 168px; }
+.dash-chart-grid { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.dash-chart-grid i { display: block; height: 1px; background: var(--ds-hairline); }
+.dash-chart-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dash-chart-area { fill: color-mix(in srgb, var(--ds-teal) 16%, transparent); }
+.dash-chart-line { fill: none; stroke: var(--ds-teal); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.dash-chart-avg { stroke: var(--ds-ink-2); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.7; }
+.dash-chart-dot {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    margin: -4.5px 0 0 -4.5px;
+    border-radius: 50%;
+    background: var(--ds-teal);
+    box-shadow: 0 0 0 3px var(--ds-page);
+}
+.dash-chart-x {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0 0 60px;
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--ds-ink-2);
+}
+.dash-chart-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 12px; line-height: 18px; color: var(--ds-ink-2); }
+.dash-chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dash-legend-line { display: inline-block; width: 16px; height: 2px; border-radius: 1px; background: var(--ds-teal); }
+.dash-legend-dash {
+    display: inline-block;
+    width: 16px;
+    height: 0;
+    border-top: 1px dashed var(--ds-ink-2);
+}
+
+/* Bar sederhana */
+.dash-bar { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; }
+.dash-bar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.dash-bar-label { font-size: 14px; line-height: 22px; color: var(--ds-ink); }
+.dash-bar-value { font-size: 14px; line-height: 22px; font-weight: 600; color: var(--ds-ink); white-space: nowrap; }
+.dash-bar-track { height: 8px; border-radius: 4px; background: var(--ds-hairline); overflow: hidden; }
+.dash-bar-fill { height: 100%; border-radius: 4px; background: color-mix(in srgb, var(--ds-teal) 75%, var(--ds-page)); }
+.dash-bar-note { font-size: 12px; line-height: 18px; color: var(--ds-ink-2); }
+
+/* Bar bertumpuk metode bayar */
+.dash-split-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; }
+.dash-split-bar span { display: block; height: 100%; }
+.dash-split-legend { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; }
+.dash-split-legend li {
+    display: grid;
+    grid-template-columns: 12px 1fr auto;
+    grid-template-areas: "swatch name value" ". note note";
+    align-items: center;
+    column-gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ds-hairline);
+}
+.dash-split-legend li:last-child { border-bottom: 0; }
+.dash-split-legend i { grid-area: swatch; width: 10px; height: 10px; border-radius: 2px; }
+.dash-split-name { grid-area: name; font-size: 14px; line-height: 22px; color: var(--ds-ink); }
+.dash-split-value { grid-area: value; font-size: 14px; line-height: 22px; font-weight: 600; color: var(--ds-teal); }
+.dash-split-note { grid-area: note; font-size: 12px; line-height: 18px; color: var(--ds-ink-2); }
+
+/* Anggaran */
+.dash-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ds-hairline);
+}
+.dash-meter:last-of-type { border-bottom: 0; }
+.dash-meter-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.dash-meter-label { font-size: 14px; line-height: 22px; color: var(--ds-ink); }
+.dash-meter-value { font-size: 14px; line-height: 22px; font-weight: 600; color: var(--ds-ink); white-space: nowrap; }
+.dash-meter-track { height: 8px; border-radius: 4px; background: var(--ds-hairline); overflow: hidden; }
+.dash-meter-fill { height: 100%; border-radius: 4px; background: var(--ds-teal); }
+.dash-meter-note { font-size: 12px; line-height: 18px; color: var(--ds-ink-2); }
+
+@media (min-width: 768px) {
+    .dash-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .dash-kpi { padding: 20px; }
+    .dash-kpi-value { font-size: 26px; line-height: 34px; }
+    .dash-chart-axis, .dash-chart-canvas { height: 220px; }
+    .dash-chart-x { margin-left: 60px; }
+}
+
+/* Dua kolom di layar lebar */
+.dash-pair { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+    .dash-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start; }
+}
