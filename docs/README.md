@@ -18,31 +18,26 @@ Versi statis dari web cafe: HTML, CSS, dan JavaScript biasa tanpa build step, ta
 
 ## Foto dan video contoh
 
-Halaman profil memakai satu video latar dan enam foto. Semuanya **contoh (dummy)**, bukan foto Kafe Senja sungguhan:
+Halaman profil memakai satu video latar dan enam foto. Semuanya **contoh (dummy)**, bukan foto Kafe Senja sungguhan. Asal: layanan placeholder [Lorem Picsum](https://picsum.photos/) yang menyajikan foto dari [Unsplash](https://unsplash.com/); lisensi Unsplash bebas dipakai termasuk komersial, tanpa wajib atribusi (<https://unsplash.com/license>). Video dibuat sendiri dari tiga foto itu (zoom halus + transisi).
 
-| Berkas | Dipakai di | Ukuran piksel |
+Karena halaman unggah berkas biner GitHub tidak bisa dipakai dari sesi ini, aset disimpan sebagai **data URI di dalam berkas JS**, bukan berkas JPG/MP4 terpisah:
+
+| Berkas | Isi | Ukuran |
 | --- | --- | --- |
-| `assets/suasana.mp4` | video latar hero | 1280x720, 9 detik, 435 KB, tanpa suara |
-| `assets/hero-poster.jpg` | gambar pengganti video (poster) + latar hero | 1600x900 |
-| `assets/tentang.jpg` | bagian Tentang | 1000x1200 |
-| `assets/suasana-band.jpg` | pita lebar di antara Menu dan Galeri | 1600x700 |
-| `assets/galeri-ruang.jpg` | Galeri 1 | 900x900 |
-| `assets/galeri-kopi.jpg` | Galeri 2 | 900x900 |
-| `assets/galeri-latte.jpg` | Galeri 3 | 900x900 |
-| `assets/galeri-dessert.jpg` | Galeri 4 | 900x900 |
+| `assets/foto1.js` | foto hero (1200x675), tentang (800x960), pita suasana (1400x600) | 241 KB |
+| `assets/foto2a.js` | galeri ruang + kopi (800x800) | 155 KB |
+| `assets/foto2b.js` | galeri latte + dessert (800x800) | 160 KB |
+| `assets/video.js` | video suasana 960x540, 9 detik, tanpa suara | 247 KB |
 
-Asal dan lisensi: foto diambil dari layanan placeholder [Lorem Picsum](https://picsum.photos/), yang menyajikan foto dari [Unsplash](https://unsplash.com/). Lisensi Unsplash: gratis dipakai, termasuk untuk keperluan komersial, tanpa wajib atribusi (<https://unsplash.com/license>). Yang tidak boleh: menjual foto apa adanya, atau mengumpulkan foto Unsplash untuk meniru layanan serupa. Video `suasana.mp4` dibuat sendiri dari tiga foto di atas (zoom halus + transisi), jadi lisensinya ikut foto aslinya.
-
-Video disetel `autoplay muted loop playsinline` dengan poster, jadi tidak berat dibuka di HP, dan otomatis tidak dimuat kalau perangkat meminta gerakan dikurangi (prefers-reduced-motion).
+Berkas-berkas itu mengisi `window.KF_ASET`, dan `app.js` memakainya untuk poster, video, foto tentang, pita suasana, dan galeri. Gaya khusus halaman profil (hero, galeri foto) ada di blok `<style>` dalam `index.html`, karena berkas `style.css` tidak bisa diperbarui lewat editor GitHub pada sesi ini.
 
 ### Cara mengganti dengan foto dan video kafe asli
 
-1. Siapkan foto asli, lalu timpa berkas di `assets/` dengan **nama berkas yang sama**. Ukuran piksel di tabel di atas cukup diikuti; kalau beda, gambar tetap dipotong rapi (object-fit: cover).
-2. Kompres supaya ringan: JPG kualitas ~80, sisi terpanjang maksimal 1600 px, target di bawah 250 KB per foto.
-3. Video: rekam 8-12 detik, tanpa suara, lalu jadikan MP4 H.264 1280x720 di bawah 3 MB. Contoh dengan ffmpeg:
-   `ffmpeg -i video-asli.mov -vf "scale=-2:720" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart suasana.mp4`
-   Ambil satu frame untuk poster: `ffmpeg -i suasana.mp4 -vframes 1 hero-poster.jpg`
-4. Unggah ulang ke folder `docs/assets/` di repo GitHub. Tidak ada kode yang perlu diubah selama nama berkasnya sama. Kalau nama berkas berubah, sesuaikan di `app.js` pada fungsi `viewBeranda`.
+1. Siapkan foto asli, kompres: JPG kualitas ~70-80, sisi terpanjang 1200 px, target di bawah 120 KB per foto.
+2. Buat data URI: `python3 -c "import base64,sys;print('data:image/jpeg;base64,'+base64.b64encode(open(sys.argv[1],'rb').read()).decode())" foto.jpg`
+3. Tempel ke `assets/foto1.js` / `foto2a.js` / `foto2b.js` pada kunci yang sesuai (`hero`, `tentang`, `band`, `ruang`, `kopi`, `latte`, `dessert`).
+4. Video: rekam 8-12 detik tanpa suara, jadikan MP4 H.264 960x540 di bawah 300 KB (`ffmpeg -i video-asli.mov -vf scale=-2:540 -c:v libx264 -crf 32 -preset slow -an -movflags +faststart suasana.mp4`), lalu jadikan data URI dan ganti isi `assets/video.js`.
+5. Unggah ulang berkas yang berubah. Kalau nanti halaman unggah berkas GitHub sudah bisa dipakai, aset bisa dipindah kembali ke berkas JPG/MP4 biasa dan `app.js` diarahkan ke `assets/...`.
 
 ## Cara pakai
 
