@@ -276,53 +276,35 @@
         var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.alamat || '');
         var ig = 'https://instagram.com/' + String(cfg.ig || '').replace(/^@/, '');
 
-        var hero = '<section class="hero2">' +
-            '<video class="hero2-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1">' +
-            '<source src="assets/suasana.mp4" type="video/mp4"></video>' +
-            '<div class="hero2-veil"></div>' +
-            '<div class="hero2-inner">' +
-            '<p class="hero2-eyebrow">Coffee &amp; kitchen</p>' +
-            '<h1 class="hero2-title">' + esc(cfg.nama) + '</h1>' +
-            '<p class="hero2-tag">' + esc(cfg.tagline) + '</p>' +
-            '<div class="hero2-actions"><button type="button" class="btn btn-light" data-act="scroll-menu">Lihat menu</button>' +
-            (masuk ? '<a class="btn btn-ghost" href="#/catat">Catat penjualan</a>' : '<a class="btn btn-ghost" href="#/masuk">Masuk pemilik</a>') + '</div>' +
-            '</div>' +
-            '<dl class="hero2-facts"><div><dt>Buka</dt><dd>' + esc(jamShort()) + '</dd></div>' +
-            '<div><dt>Alamat</dt><dd>' + esc(cfg.alamat) + '</dd></div>' +
-            '<div><dt>Kontak</dt><dd>' + esc(cfg.telp) + '</dd></div></dl>' +
-            '</section>';
+        var hero = '<section class="hero">' +
+            '<div class="hero-copy"><p class="eyebrow">Coffee &amp; kitchen</p><h1 class="hero-title">' + esc(cfg.nama) + '</h1>' +
+            '<p class="tagline">' + esc(cfg.tagline) + '</p>' +
+            '<div class="hero-actions"><button type="button" class="btn btn-primary" data-act="scroll-menu">Lihat menu</button>' +
+            (masuk ? '<a class="btn" href="#/catat">Catat penjualan</a>' : '<a class="btn" href="#/masuk">Masuk pemilik</a>') + '</div>' +
+            '<dl class="hero-facts"><div><dt>Buka</dt><dd>' + esc(cfg.jam) + '</dd></div><div><dt>Alamat</dt><dd>' + esc(cfg.alamat) + '</dd></div></dl></div>' +
+            '<div class="hero-art">' + art('hero') + '</div></section>';
 
-        var tentang = '<section class="section" id="tentang"><div class="split2">' +
-            '<figure class="split2-media"><img src="assets/tentang.jpg" width="1000" height="1200" alt="Secangkir kopi dan roti di meja kayu" loading="lazy" decoding="async"></figure>' +
-            '<div class="split2-body"><p class="eyebrow">Tentang</p><h2 class="h2">Tempat mampir yang gampang dipakai</h2>' +
-            '<p class="body">' + esc(cfg.tentang) + '</p>' +
+        var tentang = '<section class="section" id="tentang"><p class="eyebrow">Tentang</p><h2 class="h2">Tempat mampir yang gampang dipakai</h2>' +
+            '<div class="about"><div><p class="body">' + esc(cfg.tentang) + '</p></div>' +
             '<div class="facts"><div class="fact"><span class="fact-label">Menu</span><span class="fact-value">' + cfg.menu.length + ' pilihan</span></div>' +
             '<div class="fact"><span class="fact-label">Kategori</span><span class="fact-value">' + Math.max(0, kats.length - 1) + ' kelompok</span></div>' +
-            '<div class="fact"><span class="fact-label">Buka</span><span class="fact-value">' + esc(jamShort()) + '</span></div></div>' +
-            '</div></div></section>';
+            '<div class="fact"><span class="fact-label">Buka</span><span class="fact-value">' + esc(jamShort()) + '</span></div></div></div></section>';
 
         var menuHtml = '<section class="section" id="menu"><p class="eyebrow">Menu</p><h2 class="h2">Menu unggulan</h2>' +
             '<div class="chips">' + kats.map(function (k) {
                 return '<button type="button" class="chip' + (k === menuFilter ? ' chip--on' : '') + '" data-act="menu-filter" data-v="' + esc(k) + '">' + esc(k) + '</button>';
             }).join('') + '</div>' +
             '<div class="menu-list">' + tampil.map(function (m, i) {
-                return '<div class="menu-item"><div class="menu-main"><span class="menu-name">' + esc(m.nama) + '</span><span class="menu-cat">' + esc(m.kat) + (i < 3 && menuFilter === 'Semua' ? ' \u00b7 favorit' : '') + '</span></div><span class="menu-price">' + rp(m.harga) + '</span></div>';
+                return '<div class="menu-item"><div class="menu-main"><span class="menu-name">' + esc(m.nama) + '</span><span class="menu-cat">' + esc(m.kat) + (i < 3 && menuFilter === 'Semua' ? ' · favorit' : '') + '</span></div><span class="menu-price">' + rp(m.harga) + '</span></div>';
             }).join('') + '</div>' +
             (filtered.length > tampil.length ? '<div class="more"><button type="button" class="link-btn" data-act="menu-all">Tampilkan semua ' + filtered.length + ' menu</button></div>' : '') +
             '<p class="note">Harga bisa berubah. Tanya langsung ke kasir untuk ketersediaan hari ini.</p></section>';
 
-        var band = '<section class="band"><img src="assets/suasana-band.jpg" width="1600" height="700" alt="Meja dengan teko dan bunga di ruang cafe" loading="lazy" decoding="async">' +
-            '<p class="band-cap">Ngobrol lama, kerja sebentar, atau cuma mampir untuk satu cangkir.</p></section>';
-
         var galeri = '<section class="section"><p class="eyebrow">Galeri</p><h2 class="h2">Suasana di ' + esc(cfg.nama) + '</h2>' +
-            '<div class="gallery">' +
-            [['galeri-ruang.jpg', 'Ruang utama', 'Meja panjang di ruang utama'],
-             ['galeri-kopi.jpg', 'Kopi seduh', 'Barista menyeduh kopi'],
-             ['galeri-latte.jpg', 'Latte', 'Latte di meja kayu'],
-             ['galeri-dessert.jpg', 'Roti &amp; dessert', 'Kue dan buah di meja']].map(function (g) {
-                return '<figure class="shot"><div class="shot-frame"><img src="assets/' + g[0] + '" width="900" height="900" alt="' + g[2] + '" loading="lazy" decoding="async"></div><figcaption class="shot-cap">' + g[1] + '</figcaption></figure>';
+            '<div class="gallery">' + [['ruang', 'Ruang utama'], ['kopi', 'Kopi seduh'], ['roti', 'Roti &amp; dessert'], ['meja', 'Meja kerja']].map(function (g) {
+                return '<figure class="shot"><div class="shot-frame">' + art(g[0]) + '</div><figcaption class="shot-cap">' + g[1] + '</figcaption></figure>';
             }).join('') + '</div>' +
-            '<p class="note">Foto dan video di halaman ini masih contoh (dummy) dari stok gratis, belum foto asli cafe. Gampang diganti: lihat README.</p></section>';
+            '<p class="note">Gambar di atas ilustrasi, bukan foto asli. Kirim foto cafe lewat chat kalau mau diganti dengan foto sungguhan.</p></section>';
 
         var info = '<section class="section"><p class="eyebrow">Datang</p><h2 class="h2">Jam buka &amp; lokasi</h2><div class="two">' +
             '<div class="card"><p class="card-row"><span class="card-label">Jam buka</span><span class="card-value">' + esc(cfg.jam) + '</span></p>' +
@@ -341,7 +323,7 @@
                 '<p class="body">Pencatatan penjualan harian, pengeluaran, dan laporan keuangan ada di balik PIN pemilik. Tamu cukup melihat profil dan menu di halaman ini.</p></div>' +
                 '<div class="owner-actions"><a class="btn btn-primary" href="#/masuk">Masuk pemilik</a></div></section>';
 
-        return hero + tentang + menuHtml + band + galeri + info + owner;
+        return hero + tentang + menuHtml + galeri + info + owner;
     }
 
     /* ---------------- login pemilik ---------------- */
