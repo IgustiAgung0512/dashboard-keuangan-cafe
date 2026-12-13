@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafe Senja - web cafe &amp; catatan keuangan</title>
+<meta name="description" content="Halaman cafe plus pencatatan keuangan harian: penjualan, pengeluaran, HPP, laba, dan kas dihitung otomatis. Data tersimpan di browser.">
+<meta name="theme-color" content="#fbf9f6">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="wrap bar">
+        <a class="brand" id="brand" href="#/">Kafe Senja</a>
+        <nav class="nav" aria-label="Halaman">
+            <a href="#/" data-route="/">Beranda</a>
+            <a href="#/catat" data-route="/catat">Catat</a>
+            <a href="#/laporan" data-route="/laporan">Laporan</a>
+            <a href="#/pengaturan" data-route="/pengaturan">Pengaturan</a>
+        </nav>
+    </div>
+</header>
+<main id="app" class="wrap">
+    <noscript><p class="body">Halaman ini butuh JavaScript untuk menampilkan menu dan catatan keuangan.</p></noscript>
+</main>
+<footer class="foot">
+    <div class="wrap">
+        <p class="foot-name" id="foot-name">Kafe Senja</p>
+        <p class="foot-line" id="foot-line">Jl. Pantai Batu Bolong No. 12, Canggu, Badung</p>
+        <p class="foot-line">Catatan keuangan disimpan di browser perangkat ini, tidak dikirim ke server.</p>
+    </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
