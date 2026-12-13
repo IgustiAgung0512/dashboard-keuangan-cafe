@@ -275,7 +275,7 @@
             '<div class="about"><div><p class="body">' + esc(cfg.tentang) + '</p></div>' +
             '<div class="facts"><div class="fact"><span class="fact-label">Menu</span><span class="fact-value">' + cfg.menu.length + ' pilihan</span></div>' +
             '<div class="fact"><span class="fact-label">Kategori</span><span class="fact-value">' + Math.max(0, kats.length - 1) + ' kelompok</span></div>' +
-            '<div class="fact"><span class="fact-label">Buka</span><span class="fact-value">' + esc(String(cfg.jam || '').replace('Setiap hari, ', '')) + '</span></div></div></div></section>';
+            '<div class="fact"><span class="fact-label">Buka</span><span class="fact-value">' + esc(jamShort()) + '</span></div></div></div></section>';
 
         var menuHtml = '<section class="section" id="menu"><p class="eyebrow">Menu</p><h2 class="h2">Menu unggulan</h2>' +
             '<div class="chips">' + kats.map(function (k) {
