@@ -2,6 +2,7 @@
 window.KF_DATA = (function () {
 const DEFAULT_CONFIG = {
     hppMode: 'persen',
+    pin: '1234',
     nama: 'Kafe Senja',
     tagline: 'Kopi, makanan rumahan, dan tempat duduk yang betah sampai sore.',
     tentang:
