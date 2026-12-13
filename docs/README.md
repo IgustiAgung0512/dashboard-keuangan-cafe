@@ -18,25 +18,27 @@ Versi statis dari web cafe: HTML, CSS, dan JavaScript biasa tanpa build step, ta
 
 ## Foto dan video contoh
 
-Halaman profil memakai satu video latar dan enam foto. Semuanya **contoh (dummy)**, bukan foto Kafe Senja sungguhan. Asal: layanan placeholder [Lorem Picsum](https://picsum.photos/) yang menyajikan foto dari [Unsplash](https://unsplash.com/); lisensi Unsplash bebas dipakai termasuk komersial, tanpa wajib atribusi (<https://unsplash.com/license>). Video dibuat sendiri dari tiga foto itu (zoom halus + transisi).
+Halaman profil memakai satu video latar dan beberapa foto. Semuanya **contoh (dummy)**, bukan foto asli Gustoo Coffee. Sumber: foto interior dari WordPress Photo Directory (lisensi CC0, bebas dipakai termasuk komersial) dan foto kopi/makanan dari Lorem Picsum (foto Unsplash). Video dibuat sendiri dari tiga foto interior itu. Tidak ada aset yang diambil dari situs, Google Maps, atau Instagram Gustoo Coffee.
 
 Karena halaman unggah berkas biner GitHub tidak bisa dipakai dari sesi ini, aset disimpan sebagai **data URI di dalam berkas JS**, bukan berkas JPG/MP4 terpisah:
 
-| Berkas | Isi | Ukuran |
-| --- | --- | --- |
-| `assets/foto1.js` | foto hero (1200x675), tentang (800x960), pita suasana (1400x600) | 241 KB |
-| `assets/foto2a.js` | galeri ruang + kopi (800x800) | 155 KB |
-| `assets/foto2b.js` | galeri latte + dessert (800x800) | 160 KB |
-| `assets/video.js` | video suasana 960x540, 9 detik, tanpa suara | 247 KB |
+| Berkas | Isi |
+| --- | --- |
+| `assets/fonts.js` | font Playfair Display dan DM Sans (SIL OFL), disuntik sebagai data URI |
+| `assets/foto1.js` | foto hero (1100x620) |
+| `assets/foto2a.js` | foto tentang (720x864) dan pita suasana (1200x520) |
+| `assets/foto2b.js` | foto galeri ruang dan kopi |
+| `assets/foto3.js` | foto galeri latte dan dessert |
+| `assets/video.js` | video suasana 960x540, 9 detik, tanpa suara |
 
-Berkas-berkas itu mengisi `window.KF_ASET`, dan `app.js` memakainya untuk poster, video, foto tentang, pita suasana, dan galeri. Gaya khusus halaman profil (hero, galeri foto) ada di blok `<style>` dalam `index.html`, karena berkas `style.css` tidak bisa diperbarui lewat editor GitHub pada sesi ini.
+Semua mengisi `window.KF_ASET`, dan `app.js` memakainya. Gaya khusus halaman profil ada di blok `<style>` dalam `index.html`.
 
 ### Cara mengganti dengan foto dan video kafe asli
 
-1. Siapkan foto asli, kompres: JPG kualitas ~70-80, sisi terpanjang 1200 px, target di bawah 120 KB per foto.
+1. Siapkan foto asli, kompres: JPG kualitas ~62-72, sisi terpanjang 1100-1200 px, target di bawah 100 KB per foto.
 2. Buat data URI: `python3 -c "import base64,sys;print('data:image/jpeg;base64,'+base64.b64encode(open(sys.argv[1],'rb').read()).decode())" foto.jpg`
-3. Tempel ke `assets/foto1.js` / `foto2a.js` / `foto2b.js` pada kunci yang sesuai (`hero`, `tentang`, `band`, `ruang`, `kopi`, `latte`, `dessert`).
-4. Video: rekam 8-12 detik tanpa suara, jadikan MP4 H.264 960x540 di bawah 300 KB (`ffmpeg -i video-asli.mov -vf scale=-2:540 -c:v libx264 -crf 32 -preset slow -an -movflags +faststart suasana.mp4`), lalu jadikan data URI dan ganti isi `assets/video.js`.
+3. Tempel ke berkas `assets/foto*.js` pada kunci yang sesuai (`hero`, `tentang`, `band`, `ruang`, `kopi`, `latte`, `dessert`).
+4. Video: rekam 8-12 detik tanpa suara, jadikan MP4 H.264 960x540 di bawah 200 KB (`ffmpeg -i video-asli.mov -vf scale=-2:540 -c:v libx264 -crf 34 -preset slow -an -movflags +faststart suasana.mp4`), lalu jadikan data URI dan ganti isi `assets/video.js`.
 5. Unggah ulang berkas yang berubah. Kalau nanti halaman unggah berkas GitHub sudah bisa dipakai, aset bisa dipindah kembali ke berkas JPG/MP4 biasa dan `app.js` diarahkan ke `assets/...`.
 
 ## Cara pakai
