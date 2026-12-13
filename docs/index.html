@@ -60,6 +60,12 @@ body { background: var(--page); }
 @media (min-width: 900px) {
     .fitur { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+.menu-foto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; }
+.menu-foto img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; }
+.mapa { margin: 20px 0 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); }
+.mapa iframe { display: block; width: 100%; height: 300px; border: 0; }
+@media (min-width: 600px) { .mapa iframe { height: 360px; } }
 </style>
 <style>
 /* ---------- company profile: hero video + foto ---------- */
@@ -123,6 +129,12 @@ html { overflow-x: hidden; }
     .hero2-facts > div { border-bottom-color: var(--line); }
 }
 
+
+.menu-foto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; }
+.menu-foto img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; }
+.mapa { margin: 20px 0 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); }
+.mapa iframe { display: block; width: 100%; height: 300px; border: 0; }
+@media (min-width: 600px) { .mapa iframe { height: 360px; } }
 </style>
 </head>
 <body>
@@ -139,7 +151,7 @@ html { overflow-x: hidden; }
     <div class="wrap">
         <p class="foot-name" id="foot-name">Gustoo Coffee</p>
         <p class="foot-line" id="foot-line">Kuta, Bali · Buka 24 jam</p>
-        <p class="foot-line">Catatan keuangan disimpan di browser perangkat ini, tidak dikirim ke server.</p>
+        <p class="foot-line">Sampai jumpa di Gustoo. Catatan keuangan disimpan di browser perangkat ini, tidak dikirim ke server.</p>
     </div>
 </footer>
 <script src="assets/fonts.js"></script>
