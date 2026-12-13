@@ -122,11 +122,23 @@
     }
 
     var cfg = Object.assign({}, DEFAULT_CONFIG, load(KEY.cfg, {}));
+    if (!cfg.pin) cfg.pin = DEFAULT_CONFIG.pin || '1234';
     if (!cfg.kategori || !cfg.kategori.length) cfg.kategori = DEFAULT_CONFIG.kategori.slice();
     if (!cfg.menu || !cfg.menu.length) cfg.menu = DEFAULT_CONFIG.menu.slice();
     var months = load(KEY.months, []);
     var month = currentMonth();
     var route = '/';
+
+    /* ---------------- sesi pemilik ---------------- */
+    var SESI_KEY = 'kafesenja.sesi.v1';
+    var SESI_MS = 12 * 60 * 60 * 1000;
+    function sesiAktif() {
+        var sesi = load(SESI_KEY, null);
+        return !!(sesi && sesi.ts && (Date.now() - sesi.ts) < SESI_MS);
+    }
+    var masuk = sesiAktif();
+    function mulaiSesi() { masuk = true; save(SESI_KEY, { ts: Date.now() }); }
+    function akhiriSesi() { masuk = false; try { window.localStorage.removeItem(SESI_KEY); } catch (err) { } }
 
     function monthData(m) {
         var data = load(KEY.month(m), null);
@@ -267,7 +279,8 @@
         var hero = '<section class="hero">' +
             '<div class="hero-copy"><p class="eyebrow">Coffee &amp; kitchen</p><h1 class="hero-title">' + esc(cfg.nama) + '</h1>' +
             '<p class="tagline">' + esc(cfg.tagline) + '</p>' +
-            '<div class="hero-actions"><button type="button" class="btn btn-primary" data-act="scroll-menu">Lihat menu</button><a class="btn" href="#/catat">Catat penjualan</a></div>' +
+            '<div class="hero-actions"><button type="button" class="btn btn-primary" data-act="scroll-menu">Lihat menu</button>' +
+            (masuk ? '<a class="btn" href="#/catat">Catat penjualan</a>' : '<a class="btn" href="#/masuk">Masuk pemilik</a>') + '</div>' +
             '<dl class="hero-facts"><div><dt>Buka</dt><dd>' + esc(cfg.jam) + '</dd></div><div><dt>Alamat</dt><dd>' + esc(cfg.alamat) + '</dd></div></dl></div>' +
             '<div class="hero-art">' + art('hero') + '</div></section>';
 
@@ -301,12 +314,33 @@
             '<p class="card-row"><span class="card-label">Instagram</span><span class="card-value">' + esc(cfg.ig) + '</span></p>' +
             '<div class="card-actions"><a class="btn btn-small" href="' + esc(wa) + '" target="_blank" rel="noopener">Chat WhatsApp</a><a class="btn btn-small" href="' + esc(ig) + '" target="_blank" rel="noopener">Buka Instagram</a></div></div></div></section>';
 
-        var owner = '<section class="owner"><div><p class="eyebrow">Untuk pemilik</p><h2 class="h2 h2--tight">Catatan keuangan cafe</h2>' +
-            '<p class="body">Penjualan harian dan pengeluaran diinput di halaman Catat. HPP, laba, dan kas dihitung otomatis di halaman Laporan.</p>' +
-            '<p class="owner-sum">' + esc(monthLabel(month)) + ': omzet bersih ' + rpShort(r.bersih) + ' · laba bersih ' + rpShort(r.labaBersih) + ' · ' + r.hari + ' hari tercatat</p></div>' +
-            '<div class="owner-actions"><a class="btn btn-primary" href="#/catat">Catat penjualan</a><a class="btn" href="#/laporan">Lihat laporan</a><a class="btn" href="#/pengaturan">Pengaturan</a></div></section>';
+        var owner = masuk
+            ? '<section class="owner"><div><p class="eyebrow">Area pemilik</p><h2 class="h2 h2--tight">Catatan keuangan cafe</h2>' +
+                '<p class="body">Penjualan harian dan pengeluaran diinput di halaman Catat. HPP, laba, dan kas dihitung otomatis di halaman Laporan.</p>' +
+                '<p class="owner-sum">' + esc(monthLabel(month)) + ' \u00b7 omzet bersih ' + rpShort(r.bersih) + ' \u00b7 laba bersih ' + rpShort(r.labaBersih) + ' \u00b7 ' + r.hari + ' hari tercatat</p></div>' +
+                '<div class="owner-actions"><a class="btn btn-primary" href="#/catat">Catat penjualan</a><a class="btn" href="#/laporan">Lihat laporan</a><a class="btn" href="#/pengaturan">Pengaturan</a></div></section>'
+            : '<section class="owner"><div><p class="eyebrow">Area pemilik</p><h2 class="h2 h2--tight">Catatan keuangan cafe</h2>' +
+                '<p class="body">Pencatatan penjualan harian, pengeluaran, dan laporan keuangan ada di balik PIN pemilik. Tamu cukup melihat profil dan menu di halaman ini.</p></div>' +
+                '<div class="owner-actions"><a class="btn btn-primary" href="#/masuk">Masuk pemilik</a></div></section>';
 
         return hero + tentang + menuHtml + galeri + info + owner;
+    }
+
+    /* ---------------- login pemilik ---------------- */
+    function viewLogin() {
+        return '<section class="login"><div class="login-card">' +
+            '<p class="eyebrow">Area pemilik</p>' +
+            '<h1 class="h2">Masuk untuk membuka catatan keuangan</h1>' +
+            '<p class="body">Halaman Catat, Laporan, dan Pengaturan hanya untuk pemilik cafe. Masukkan PIN pemilik.</p>' +
+            '<div class="login-form">' +
+            '<label class="field"><span class="field-label">PIN pemilik</span><input class="input" type="password" inputmode="numeric" data-form="login" data-k="pin" autocomplete="current-password" placeholder="PIN"></label>' +
+            '<button type="button" class="btn btn-primary" data-act="masuk">Masuk</button>' +
+            '</div>' +
+            (notice ? '<p class="notice notice--' + esc(noticeTone || 'warn') + '" role="alert">' + esc(notice) + '</p>' : '') +
+            '<p class="note">PIN awal <strong>1234</strong>. Ganti setelah masuk di halaman Pengaturan.</p>' +
+            '<p class="note note--warn">Halaman ini hanya menghalangi tampilan, bukan mengamankan data. Situs ini statis: kode dan PIN tersimpan di browser, orang yang paham teknis bisa membukanya. Jangan taruh data yang benar-benar rahasia di sini.</p>' +
+            '<p class="note"><a href="#/">Kembali ke beranda</a></p>' +
+            '</div></section>';
     }
 
     /* ---------------- catat ---------------- */
@@ -469,6 +503,10 @@
             '<div class="actions actions--wrap"><button type="button" class="btn" data-act="contoh">Isi data contoh bulan ini</button><button type="button" class="btn btn-ghost" data-act="kosongkan">Kosongkan bulan ini</button></div>' +
             '<div class="callout callout--warn"><strong>Hati-hati.</strong><p>Isi data contoh menimpa catatan bulan ini. Kosongkan bulan ini menghapus semua penjualan dan pengeluaran bulan itu dan tidak bisa dibatalkan.</p></div></section>';
 
+        var akses = '<section class="section">' + groupHead('Akses pemilik') +
+            '<div class="grid">' + textField('cfg', 'pin', 'PIN pemilik', cfg.pin, { inputmode: 'numeric', hint: 'Dipakai untuk membuka Catat, Laporan, dan Pengaturan. Ini penghalang tampilan, bukan pengaman data: kode dan PIN tersimpan di browser.' }) + '</div>' +
+            '<div class="actions"><button type="button" class="btn btn-ghost" data-act="keluar">Keluar dari mode pemilik</button></div></section>';
+
         var cadangan = '<section class="section">' + groupHead('Cadangan data') +
             '<p class="body">Data tersimpan hanya di browser ini. Unduh cadangan supaya aman kalau cache browser dibersihkan atau kamu pindah perangkat.</p>' +
             '<div class="actions actions--wrap"><button type="button" class="btn" data-act="backup">Unduh cadangan (JSON)</button>' +
@@ -476,7 +514,7 @@
             '<button type="button" class="btn btn-ghost" data-act="hapus-semua">Hapus semua data</button></div>' +
             '<p class="muted" id="backup-note">Cadangan berisi pengaturan cafe dan semua catatan bulan yang tersimpan.</p></section>';
 
-        return identitas + angka + tentang + menu + kategori + bulan + cadangan;
+        return identitas + angka + tentang + menu + kategori + akses + bulan + cadangan;
     }
 
     /* ---------------- aksi ---------------- */
@@ -654,6 +692,23 @@
             download('catatan-' + slug(cfg.nama) + '-' + month + '.csv', '\ufeff' + toCSV(data, cfg.targetHpp), 'text/csv;charset=utf-8');
             return;
         }
+        if (act === 'login') { notice = ''; window.location.hash = '#/masuk'; return; }
+        if (act === 'masuk') {
+            var pinInput = document.querySelector('[data-form="login"][data-k="pin"]');
+            var pin = pinInput ? pinInput.value : '';
+            if (String(pin).trim() === String(cfg.pin || '1234')) {
+                mulaiSesi();
+                notice = '';
+                noticeTone = '';
+                window.location.hash = '#/laporan';
+                render();
+            } else {
+                setNotice('PIN salah. Coba lagi.', 'warn');
+                render();
+            }
+            return;
+        }
+        if (act === 'keluar') { akhiriSesi(); notice = ''; window.location.hash = '#/'; render(); return; }
         if (act === 'print') { window.print(); return; }
         if (act === 'backup') { backupAll(); return; }
     }
@@ -732,11 +787,29 @@
         return hash.replace(/\/+$/, '');
     }
 
+    function renderNav() {
+        var nav = document.getElementById('nav');
+        if (!nav) return;
+        var items = [['/', 'Beranda']];
+        if (masuk) items = items.concat([['/catat', 'Catat'], ['/laporan', 'Laporan'], ['/pengaturan', 'Pengaturan']]);
+        var aktif = route === '/masuk' ? '/' : route;
+        nav.innerHTML = items.map(function (it) {
+            return '<a href="#' + it[0] + '" data-route="' + it[0] + '"' + (it[0] === aktif ? ' aria-current="page"' : '') + '>' + it[1] + '</a>';
+        }).join('') + (masuk
+            ? '<button type="button" class="nav-btn" data-act="keluar">Keluar</button>'
+            : '<button type="button" class="nav-btn nav-btn--in" data-act="login">Masuk pemilik</button>');
+    }
+
     function render() {
         route = currentRoute();
         var app = document.getElementById('app');
         var html;
-        if (route === '/catat') html = viewCatat();
+        var privat = route === '/catat' || route === '/laporan' || route === '/pengaturan';
+        if (route === '/masuk') {
+            if (masuk) { route = '/laporan'; html = viewLaporan(); } else { html = viewLogin(); }
+        } else if (privat && !masuk) {
+            html = viewLogin();
+        } else if (route === '/catat') html = viewCatat();
         else if (route === '/laporan') html = viewLaporan();
         else if (route === '/pengaturan') html = viewPengaturan();
         else { route = '/'; html = viewBeranda(); }
@@ -745,11 +818,7 @@
 
         document.getElementById('brand').textContent = cfg.nama;
         document.title = cfg.nama + ' - web cafe & catatan keuangan';
-        var links = document.querySelectorAll('.nav a');
-        for (var i = 0; i < links.length; i++) {
-            if (links[i].getAttribute('data-route') === route) links[i].setAttribute('aria-current', 'page');
-            else links[i].removeAttribute('aria-current');
-        }
+        renderNav();
         var footName = document.getElementById('foot-name');
         if (footName) footName.textContent = cfg.nama;
         var footLine = document.getElementById('foot-line');
@@ -762,11 +831,10 @@
         resetDraftDate();
         resetExpDraft();
         render();
-        var app = document.getElementById('app');
-        app.addEventListener('click', onClick);
-        app.addEventListener('input', onInput);
-        app.addEventListener('change', onInput);
-        app.addEventListener('focusout', onFocusOut);
+        document.addEventListener('click', onClick);
+        document.addEventListener('input', onInput);
+        document.addEventListener('change', onInput);
+        document.addEventListener('focusout', onFocusOut);
         window.addEventListener('hashchange', function () {
             notice = '';
             menuFilter = 'Semua';
