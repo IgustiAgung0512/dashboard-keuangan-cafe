@@ -309,17 +309,19 @@
             '<div class="chips">' + kats.map(function (k) {
                 return '<button type="button" class="chip' + (k === menuFilter ? ' chip--on' : '') + '" data-act="menu-filter" data-v="' + esc(k) + '">' + esc(k) + '</button>';
             }).join('') + '</div>' +
+            '<div class="menu-list">' + tampil.map(function (m, i) {
+                return '<div class="menu-item"><div class="menu-main"><span class="menu-name">' + esc(m.nama) + '</span><span class="menu-cat">' + esc(m.kat) + (i < 3 && menuFilter === 'Semua' ? ' \u00b7 favorit' : '') + '</span></div><span class="menu-price">' + rp(m.harga) + '</span></div>';
+            }).join('') + '</div>' +
+            (filtered.length > tampil.length ? '<div class="more"><button type="button" class="link-btn" data-act="menu-all">Tampilkan semua ' + filtered.length + ' menu</button></div>' : '') +
+            '<p class="note">Daftar menu di halaman ini masih contoh. Menu dan harga asli menyusul dari cafe.</p>' +
+            '<div class="menu-foto-blok">' +
+            '<p class="menu-foto-cap">Foto suasana dan menu di ' + esc(cfg.nama) + '</p>' +
             '<div class="menu-foto">' +
             '<img src="' + (ASET.menu1 || '') + '" alt="Minuman matcha Gustoo Coffee" loading="lazy">' +
             '<img src="' + (ASET.menu2 || '') + '" alt="Minuman strawberry Gustoo Coffee" loading="lazy">' +
             '<img src="' + (ASET.menu3 || '') + '" alt="Makanan di Gustoo Coffee" loading="lazy">' +
             '<img src="' + (ASET.ig || '') + '" alt="Detail suasana di Gustoo Coffee" loading="lazy">' +
-            '</div>' +
-            '<div class="menu-list">' + tampil.map(function (m, i) {
-                return '<div class="menu-item"><div class="menu-main"><span class="menu-name">' + esc(m.nama) + '</span><span class="menu-cat">' + esc(m.kat) + (i < 3 && menuFilter === 'Semua' ? ' \u00b7 favorit' : '') + '</span></div><span class="menu-price">' + rp(m.harga) + '</span></div>';
-            }).join('') + '</div>' +
-            (filtered.length > tampil.length ? '<div class="more"><button type="button" class="link-btn" data-act="menu-all">Tampilkan semua ' + filtered.length + ' menu</button></div>' : '') +
-            '<p class="note">Daftar menu di halaman ini masih contoh. Menu dan harga asli menyusul dari cafe.</p></section>';
+            '</div></div></section>';
 
         var band = '<section class="band"><img src="' + (ASET.band || '') + '" width="1400" height="600" alt="Suasana ruang Gustoo Coffee" loading="lazy" decoding="async">' +
             '<p class="band-cap">Kopi nikmat, makanan lezat, dibuat untuk dinikmati sesuai selera Anda.</p></section>';
