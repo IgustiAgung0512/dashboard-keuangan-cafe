@@ -282,6 +282,7 @@
         var hero = '<section class="hero2">' +
             '<video class="hero2-video" autoplay muted loop playsinline preload="metadata" poster="' + (ASET.hero || '') + '" aria-hidden="true" tabindex="-1">' +
             '<source src="' + (ASET.video || '') + '" type="video/mp4"></video>' +
+            '<img class="hero2-foto-m" src="' + (ASET.heroM || ASET.hero || '') + '" width="759" height="1012" alt="Suasana ruang Gustoo Coffee" aria-hidden="true">' +
             '<div class="hero2-veil"></div>' +
             '<div class="hero2-inner">' +
             '<p class="hero2-eyebrow">Kuta, Bali \u00b7 ' + esc(cfg.jam) + '</p>' +
