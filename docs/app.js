@@ -313,6 +313,7 @@
             '<img src="' + (ASET.menu1 || '') + '" alt="Minuman matcha Gustoo Coffee" loading="lazy">' +
             '<img src="' + (ASET.menu2 || '') + '" alt="Minuman strawberry Gustoo Coffee" loading="lazy">' +
             '<img src="' + (ASET.menu3 || '') + '" alt="Makanan di Gustoo Coffee" loading="lazy">' +
+            '<img src="' + (ASET.ig || '') + '" alt="Detail suasana di Gustoo Coffee" loading="lazy">' +
             '</div>' +
             '<div class="menu-list">' + tampil.map(function (m, i) {
                 return '<div class="menu-item"><div class="menu-main"><span class="menu-name">' + esc(m.nama) + '</span><span class="menu-cat">' + esc(m.kat) + (i < 3 && menuFilter === 'Semua' ? ' \u00b7 favorit' : '') + '</span></div><span class="menu-price">' + rp(m.harga) + '</span></div>';
